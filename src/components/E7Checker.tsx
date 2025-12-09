@@ -45,23 +45,25 @@ function t(lang: Lang, ko: string, en: string) {
 
 type RequirementPresetKey = "E-7-1" | "E-7-2" | "E-7-3" | "E-7-4" | "generic";
 
-const REQUIREMENT_PRESETS: Record<
-  RequirementPresetKey,
-  {
-    titleKo: string;
-    titleEn: string;
-    academicKo: string;
-    academicEn: string;
-    careerKo: string;
-    careerEn: string;
-    licenseKo: string;
-    licenseEn: string;
-    jobKo: string;
-    jobEn: string;
-    wageKo: string;
-    wageEn: string;
-  }
-> = {
+interface E7Rule {
+  titleKo: string;
+  titleEn: string;
+
+  // 아래 항목들은 세부부호에 따라 없을 수도 있어서 전부 optional 로 둡니다.
+  academicKo?: string;
+  academicEn?: string;
+  careerKo?: string;
+  careerEn?: string;
+  licenseKo?: string;
+  licenseEn?: string;
+  jobKo?: string;
+  jobEn?: string;
+  wageKo?: string;
+  wageEn?: string;
+}
+
+
+const REQUIREMENT_PRESETS: Record<RequirementPresetKey, E7Rule> = {
   "E-7-1": {
     titleKo: "E-7-1 (전문직·엔지니어 등) 일반적 경향(전문인력 67개 직종)",
     titleEn: "E-7-1 (professional / engineer etc.) – typical trend",
@@ -126,8 +128,8 @@ function normalizePresetKey(rawCode: string): RequirementPresetKey {
   const norm = rawCode.trim().toUpperCase();
   if (norm.startsWith("E-7-1")) return "E-7-1";
   if (norm.startsWith("E-7-2")) return "E-7-2";
-  if (norm.startsWith("E-7-10")) return "E-7-10";
-  if (norm.startsWith("E-7-12")) return "E-7-12";
+  if (norm.startsWith("E-7-3")) return "E-7-3";
+  if (norm.startsWith("E-7-4")) return "E-7-4";
   return "generic";
 }
 
